@@ -1,0 +1,31 @@
+#include "picture.hpp"
+
+#include <stdexcept>
+
+#include <opencv2/imgcodecs.hpp>
+
+Picture::Picture(const std::string& path) {
+    const cv::Mat image = cv::imread(path);
+
+    if (image.empty()) {
+        throw std::runtime_error("Не удалось открыть изображение: " + path);
+    }
+
+    width = image.cols;
+    height = image.rows;
+
+    for (int y = 0; y < height; ++y) {
+        const cv::Vec3b* row = image.ptr<cv::Vec3b>(y);
+        for (int x = 0; x < width; ++x) {
+            const cv::Vec3b& bgr = row[x];
+
+            Pixel pixel;
+            pixel.red = bgr[2];
+            pixel.green = bgr[1];
+            pixel.blue = bgr[0];
+
+            // push_back копирует pixel в конец вектора. Возвращаемого значения нет.
+            pixels.push_back(pixel);
+        }
+    }
+}
