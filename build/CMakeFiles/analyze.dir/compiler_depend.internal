@@ -237,6 +237,7 @@ CMakeFiles/analyze.dir/analysis.cpp.o
  /usr/include/c++/16/initializer_list
  /usr/include/c++/16/ios
  /usr/include/c++/16/iosfwd
+ /usr/include/c++/16/iostream
  /usr/include/c++/16/istream
  /usr/include/c++/16/limits
  /usr/include/c++/16/memory
@@ -362,6 +363,7 @@ CMakeFiles/analyze.dir/main.cpp.o
  /home/flbedo/Projects/Proga/curs/cell.hpp
  /home/flbedo/Projects/Proga/curs/picture.hpp
  /home/flbedo/Projects/Proga/curs/pixel.hpp
+ /home/flbedo/Projects/Proga/curs/render.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
  /usr/include/asm-generic/errno-base.h

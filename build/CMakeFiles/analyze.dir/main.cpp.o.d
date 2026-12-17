@@ -253,4 +253,5 @@ CMakeFiles/analyze.dir/main.cpp.o: \
  /usr/include/c++/16/ctime /usr/include/c++/16/bits/parse_numbers.h \
  /usr/include/c++/16/bits/std_mutex.h \
  /usr/include/c++/16/bits/unique_lock.h \
- /usr/include/opencv5/opencv2/core/optim.hpp /usr/include/c++/16/iostream
+ /usr/include/opencv5/opencv2/core/optim.hpp \
+ /home/flbedo/Projects/Proga/curs/render.hpp /usr/include/c++/16/iostream

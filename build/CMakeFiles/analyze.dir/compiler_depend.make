@@ -236,6 +236,7 @@ CMakeFiles/analyze.dir/analysis.cpp.o: /home/flbedo/Projects/Proga/curs/analysis
   /usr/include/c++/16/initializer_list \
   /usr/include/c++/16/ios \
   /usr/include/c++/16/iosfwd \
+  /usr/include/c++/16/iostream \
   /usr/include/c++/16/istream \
   /usr/include/c++/16/limits \
   /usr/include/c++/16/memory \
@@ -360,6 +361,7 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /home/flbedo/Projects/Proga/curs/cell.hpp \
   /home/flbedo/Projects/Proga/curs/picture.hpp \
   /home/flbedo/Projects/Proga/curs/pixel.hpp \
+  /home/flbedo/Projects/Proga/curs/render.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -884,6 +886,8 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 
 /usr/lib/Scrt1.o:
 
+/home/flbedo/Projects/Proga/curs/render.hpp:
+
 /home/flbedo/Projects/Proga/curs/main.cpp:
 
 /usr/lib/crti.o:
@@ -913,10 +917,6 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 /usr/include/stdlib.h:
 
 /usr/include/opencv5/opencv2/core/vsx_utils.hpp:
-
-/usr/include/c++/16/iostream:
-
-/usr/include/opencv5/opencv2/core/utility.hpp:
 
 /usr/include/opencv5/opencv2/core/types.hpp:
 
@@ -1017,6 +1017,10 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 /usr/lib/crtn.o:
 
 /usr/include/c++/16/tr1/legendre_function.tcc:
+
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/ctype_base.h:
+
+/usr/include/c++/16/tr1/ell_integral.tcc:
 
 /usr/include/c++/16/bits/functexcept.h:
 
@@ -1578,6 +1582,10 @@ CMakeFiles/analyze.dir/main.cpp.o:
 
 /usr/include/c++/16/bits/uniform_int_dist.h:
 
+/usr/include/opencv5/opencv2/core/utility.hpp:
+
+/usr/include/c++/16/iostream:
+
 /usr/include/c++/16/bits/unique_ptr.h:
 
 /usr/include/c++/16/bits/version.h:
@@ -1641,10 +1649,6 @@ CMakeFiles/analyze.dir/main.cpp.o:
 /usr/include/bits/atomic_wide_counter.h:
 
 /usr/include/c++/16/ext/string_conversions.h:
-
-/usr/include/c++/16/x86_64-pc-linux-gnu/bits/ctype_base.h:
-
-/usr/include/c++/16/tr1/ell_integral.tcc:
 
 /usr/include/bits/thread-shared-types.h:
 
