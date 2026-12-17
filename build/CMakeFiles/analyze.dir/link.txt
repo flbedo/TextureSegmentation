@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/analyze.dir/link.d CMakeFiles/analyze.dir/main.cpp.o CMakeFiles/analyze.dir/analysis.cpp.o -o analyze  /usr/lib/libopencv_imgcodecs.so.5.1.0 /usr/lib/libopencv_imgproc.so.5.1.0 /usr/lib/libopencv_geometry.so.5.1.0 /usr/lib/libopencv_flann.so.5.1.0 /usr/lib/libopencv_core.so.5.1.0

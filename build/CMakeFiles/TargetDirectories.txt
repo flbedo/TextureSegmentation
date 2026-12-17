@@ -1,0 +1,3 @@
+/home/flbedo/Projects/Proga/curs/build/CMakeFiles/analyze.dir
+/home/flbedo/Projects/Proga/curs/build/CMakeFiles/edit_cache.dir
+/home/flbedo/Projects/Proga/curs/build/CMakeFiles/rebuild_cache.dir

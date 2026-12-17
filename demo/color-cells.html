@@ -1,0 +1,58 @@
+<div id="curs-color-cells">
+  <label class="form-label">Ячейка
+    <select class="form-control" data-cell-choice></select>
+  </label>
+  <svg data-picture viewBox="0 0 25 25" role="img" aria-label="Изображение 25 на 25 пикселей с сеткой ячеек">
+    <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqDBAQGxavJvVhAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEyLTE2VDE2OjI3OjIyKzAwOjAw6WkpJQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMi0xNlQxNjoyNzoyMiswMDowMJg0kZkAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTItMTZUMTY6Mjc6MjIrMDA6MDDPIbBGAAAAXElEQVQ4y2PsSelhIAQ2MAQEMGwIYNiQwLAAF0MkT46JoEHEg1GzRs0aiWYxEpkfCarZklfHQoyFAQwbiFFGRbPkiDIrgWEBYT8yjPpx1I809SPjh0tRxBhHDAAAJhUjqO7v8j4AAAAASUVORK5CYII=" width="25" height="25" />
+    <path d="M3 0V25 M6 0V25 M9 0V25 M12 0V25 M15 0V25 M18 0V25 M21 0V25 M24 0V25 M0 3H25 M0 6H25 M0 9H25 M0 12H25 M0 15H25 M0 18H25 M0 21H25 M0 24H25" />
+    <rect data-selection x="12" y="0" width="3" height="3" />
+  </svg>
+  <p data-result aria-live="polite"></p>
+</div>
+<style>
+  #curs-color-cells { display: grid; justify-items: start; gap: calc(var(--font-size-base) * .75); }
+  #curs-color-cells svg { display: block; width: min(100%, 300px); height: auto; }
+  #curs-color-cells image { image-rendering: pixelated; }
+  #curs-color-cells path { fill: none; stroke: var(--foreground); stroke-width: .08; opacity: .6; }
+  #curs-color-cells rect { fill: none; stroke: var(--foreground); stroke-width: .18; stroke-dasharray: .42 .16; }
+</style>
+<script>
+(() => {
+  const cells = [[0,0,3,3,140,100,140,0,0,0],[3,0,3,3,140,100,140,0,0,0],[6,0,3,3,140,100,140,0,0,0],[9,0,3,3,140,100,140,0,0,0],[12,0,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,0,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,0,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,0,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,0,1,3,240,210,90,0,0,0],[0,3,3,3,140,100,140,0,0,0],[3,3,3,3,140,100,140,0,0,0],[6,3,3,3,140,100,140,0,0,0],[9,3,3,3,140,100,140,0,0,0],[12,3,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,3,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,3,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,3,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,3,1,3,240,210,90,0,0,0],[0,6,3,3,140,100,140,0,0,0],[3,6,3,3,140,100,140,0,0,0],[6,6,3,3,140,100,140,0,0,0],[9,6,3,3,140,100,140,0,0,0],[12,6,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,6,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,6,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,6,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,6,1,3,240,210,90,0,0,0],[0,9,3,3,140,100,140,0,0,0],[3,9,3,3,140,100,140,0,0,0],[6,9,3,3,140,100,140,0,0,0],[9,9,3,3,140,100,140,0,0,0],[12,9,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,9,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,9,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,9,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,9,1,3,240,210,90,0,0,0],[0,12,3,3,140,100,140,0,0,0],[3,12,3,3,140,100,140,0,0,0],[6,12,3,3,140,100,140,0,0,0],[9,12,3,3,140,100,140,0,0,0],[12,12,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,12,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,12,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,12,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,12,1,3,240,210,90,0,0,0],[0,15,3,3,140,100,140,0,0,0],[3,15,3,3,140,100,140,0,0,0],[6,15,3,3,140,100,140,0,0,0],[9,15,3,3,140,100,140,0,0,0],[12,15,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,15,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,15,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,15,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,15,1,3,240,210,90,0,0,0],[0,18,3,3,140,100,140,0,0,0],[3,18,3,3,140,100,140,0,0,0],[6,18,3,3,140,100,140,0,0,0],[9,18,3,3,140,100,140,0,0,0],[12,18,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,18,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,18,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,18,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,18,1,3,240,210,90,0,0,0],[0,21,3,3,140,100,140,0,0,0],[3,21,3,3,140,100,140,0,0,0],[6,21,3,3,140,100,140,0,0,0],[9,21,3,3,140,100,140,0,0,0],[12,21,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[15,21,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[18,21,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[21,21,3,3,140,100,140,53.3333333333333,0,53.3333333333333],[24,21,1,3,240,210,90,0,0,0],[0,24,3,1,240,210,90,0,0,0],[3,24,3,1,240,210,90,0,0,0],[6,24,3,1,240,210,90,0,0,0],[9,24,3,1,240,210,90,0,0,0],[12,24,3,1,240,210,90,0,0,0],[15,24,3,1,240,210,90,0,0,0],[18,24,3,1,240,210,90,0,0,0],[21,24,3,1,240,210,90,0,0,0],[24,24,1,1,240,210,90,0,0,0]];
+  const root = document.getElementById("curs-color-cells");
+  const choice = root.querySelector("[data-cell-choice]");
+  const picture = root.querySelector("[data-picture]");
+  const selection = root.querySelector("[data-selection]");
+  const result = root.querySelector("[data-result]");
+  const format = new Intl.NumberFormat("ru", {maximumFractionDigits: 2});
+
+  function showCell(index) {
+    const [x, y, width, height, ...rgb] = cells[index];
+    selection.setAttribute("x", x);
+    selection.setAttribute("y", y);
+    selection.setAttribute("width", width);
+    selection.setAttribute("height", height);
+    choice.value = index;
+    const mean = rgb.slice(0, 3).map(value => format.format(value)).join(" / ");
+    const deviation = rgb.slice(3).map(value => format.format(value)).join(" / ");
+    result.textContent = `${width}×${height} пикс. · Средние RGB ${mean} · Отклонения RGB ${deviation}`;
+  }
+
+  cells.forEach(([x, y], index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = `x = ${x}, y = ${y}`;
+    choice.append(option);
+  });
+  choice.addEventListener("change", () => showCell(Number(choice.value)));
+  picture.addEventListener("click", event => {
+    const bounds = picture.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) * 25 / bounds.width;
+    const y = (event.clientY - bounds.top) * 25 / bounds.height;
+    const index = cells.findIndex(([left, top, width, height]) =>
+      x >= left && x < left + width && y >= top && y < top + height);
+    if (index >= 0) showCell(index);
+  });
+  showCell(4);
+})();
+</script>
