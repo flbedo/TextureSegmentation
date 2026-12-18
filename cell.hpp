@@ -19,9 +19,9 @@ private:
     MeanColor meanColor_{};
     double brightness_ = 0;
     double contrast_ = -1;
-    double homogeneity_ = -1; // переводится как "однородность"
+    double homogeneity_ = -1;
     double energy_ = -1;
-    double correlation_ = -2; // Допустимые значения корреляции лежат от -1 до 1.
+    double correlation_ = -2;
 
 public:
     int x;

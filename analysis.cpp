@@ -41,27 +41,28 @@ std::vector<Cell> splitIntoCells(int width, int height, int cellSize) {
     return cells;
 }
 
-static std::array<double, 8> makeCellPoint(const Cell& cell) {
+static std::array<double, 8> makeCellPoint(const Cell& cell,
+                                          const std::array<double, 8>& weights) {
     const MeanColor color = cell.meanColor();
     std::array<double, 8> point = {
         color.red, color.green, color.blue, -1, -1, -1, -1, -1
     };
 
-    // point[3] = cell.brightness();
-    // // подогнал в диапазон 0-255, прост для красоты, ибо я художник, я так вижу
-    // if (cell.hasTextureValues()) {
-    //     point[4] = cell.contrast() / 255;
-    //     point[5] = cell.homogeneity() * 255;
-    //     point[6] = cell.energy() * 255;
-    // }
-    // if (cell.hasCorrelation()) {
-    //     point[7] = (cell.correlation() + 1) * 127.5;
-    // }
-    // for (double& value : point) {
-    //     if (value != -1) {
-    //         value = std::clamp(value, 0.0, 255.0);
-    //     }
-    // }
+    point[3] = cell.brightness();
+    // подогнал в диапазон 0-255, прост для красоты, ибо я художник, я так вижу
+    if (cell.hasTextureValues()) {
+        point[4] = cell.contrast() / 255;
+        point[5] = cell.homogeneity() * 255;
+        point[6] = cell.energy() * 255;
+    }
+    if (cell.hasCorrelation()) {
+        point[7] = (cell.correlation() + 1) * 127.5;
+    }
+    for (std::size_t i = 0; i < point.size(); ++i) {
+        if (point[i] != -1) {
+            point[i] = std::clamp(point[i], 0.0, 255.0) * weights[i];
+        }
+    }
 
     return point;
 }
@@ -77,11 +78,12 @@ static double squaredDistance(const std::array<double, 8>& first, const std::arr
     return distance;
 }
 
-std::vector<int> groupCells(const std::vector<Cell>& cells, double radius) {
+std::vector<int> groupCells(const std::vector<Cell>& cells, double radius,
+                            const std::array<double, 8>& weights) {
 
     std::vector<std::array<double, 8>> points(cells.size());
     for (std::size_t i = 0; i < cells.size(); ++i) {
-        points[i] = makeCellPoint(cells[i]);
+        points[i] = makeCellPoint(cells[i], weights);
     }
     
     const double squaredRadius = radius * radius;
@@ -133,12 +135,13 @@ std::vector<int> groupCells(const std::vector<Cell>& cells, double radius) {
     return groups;
 }
 
-static std::array<double, 8> meanCellPoint(const std::vector<Cell>& cells) {
+static std::array<double, 8> meanCellPoint(const std::vector<Cell>& cells,
+                                          const std::array<double, 8>& weights) {
     std::array<double, 8> sums{};
     std::array<std::size_t, 8> counts{};
 
     for (const Cell& cell : cells) {
-        const std::array<double, 8> point = makeCellPoint(cell);
+        const std::array<double, 8> point = makeCellPoint(cell, weights);
         for (std::size_t i = 0; i < point.size(); ++i) {
             if (point[i] != -1) {
                 sums[i] += point[i];
@@ -156,7 +159,8 @@ static std::array<double, 8> meanCellPoint(const std::vector<Cell>& cells) {
 
 std::vector<int> classifyCells(const std::vector<Cell>& cells,
                                const std::vector<std::vector<Cell>>& references,
-                               double radius) {
+                               double radius,
+                               const std::array<double, 8>& weights) {
 
     if (references.empty()) {
         throw std::invalid_argument("Для классификации нужен хотя бы один эталон.");
@@ -165,7 +169,7 @@ std::vector<int> classifyCells(const std::vector<Cell>& cells,
     std::vector<std::array<double, 8>> referencePoints(references.size());
 
     for (std::size_t referenceIndex = 0; referenceIndex < references.size(); ++referenceIndex) {
-        referencePoints[referenceIndex] = meanCellPoint(references[referenceIndex]);
+        referencePoints[referenceIndex] = meanCellPoint(references[referenceIndex], weights);
         
         std::cout << "Группа " << referenceIndex + 1 << ", точка эталона:";
         for (double value : referencePoints[referenceIndex]) {
@@ -179,7 +183,7 @@ std::vector<int> classifyCells(const std::vector<Cell>& cells,
 
     std::vector<int> groups(cells.size(), leftGroup);
     for (std::size_t i = 0; i < cells.size(); ++i) {
-        const std::array<double, 8> point = makeCellPoint(cells[i]);
+        const std::array<double, 8> point = makeCellPoint(cells[i], weights);
         for (std::size_t referenceIndex = 0; referenceIndex < referencePoints.size(); ++referenceIndex) {
             if (squaredDistance(point, referencePoints[referenceIndex]) <= squaredRadius) {
                 

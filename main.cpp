@@ -2,6 +2,7 @@
 #include "render.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <exception>
 #include <filesystem>
@@ -29,6 +30,7 @@ int main() {
         double radius;
         double sharpness;
         int cellSize;
+        std::array<double, 8> weights = {1, 1, 1, 1, 1, 1, 1, 1};
         const int shorterSide = std::min(picture.width, picture.height);
 
         std::cout << "Выберите режим работы (A - автоматический, M - механический, R - ручной, G - гибрид): ";
@@ -70,6 +72,16 @@ int main() {
             cellSize = std::max(4, static_cast<int>(shorterSide / sharpness + 0.5));
         }
 
+        if (mode == 'R' || mode == 'G') {
+            std::cout << "8 весов (R G B яркость контраст однородность энергия корреляция): ";
+            for (double& weight : weights) {
+                double value;
+                std::cin >> value;
+                if (value == -1) break;
+                weight = value;
+            }
+        }
+
         for (std::size_t i = 0; i < referencePaths.size(); ++i) {
             const Picture referencePicture(referencePaths[i].string());
             const std::vector<unsigned char> referenceGray = makeGrayscale(referencePicture);
@@ -89,9 +101,9 @@ int main() {
 
         std::vector<int> groups;
         if (mode == 'A' || mode == 'G') {
-            groups = classifyCells(cells, references, radius);
+            groups = classifyCells(cells, references, radius, weights);
         } else if (mode == 'M' || mode == 'R'){
-            groups = groupCells(cells, radius);
+            groups = groupCells(cells, radius, weights);
         }
 
         saveGroupImage(groupsImagePath, picture.width, picture.height, cells, groups);

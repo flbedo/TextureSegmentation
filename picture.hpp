@@ -10,7 +10,6 @@
 
 class Picture {
 public:    
-    // Пиксель в строке y и столбце x лежит по индексу y * width + x.
     std::vector<Pixel> pixels;
 
     int width;
