@@ -2,8 +2,10 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
 #include <iostream>
+#include <stdexcept>
 
 std::vector<unsigned char> makeGrayscale(const Picture& picture) {
     std::vector<unsigned char> grayscale;
@@ -128,5 +130,67 @@ std::vector<int> groupCells(const std::vector<Cell>& cells, double radius) {
         }
     }
 
+    return groups;
+}
+
+static std::array<double, 8> meanCellPoint(const std::vector<Cell>& cells) {
+    std::array<double, 8> sums{};
+    std::array<std::size_t, 8> counts{};
+
+    for (const Cell& cell : cells) {
+        const std::array<double, 8> point = makeCellPoint(cell);
+        for (std::size_t i = 0; i < point.size(); ++i) {
+            if (point[i] != -1) {
+                sums[i] += point[i];
+                ++counts[i];
+            }
+        }
+    }
+
+    std::array<double, 8> mean{};
+    for (std::size_t i = 0; i < mean.size(); ++i) {
+        mean[i] = counts[i] == 0 ? -1 : sums[i] / counts[i];
+    }
+    return mean;
+}
+
+std::vector<int> classifyCells(const std::vector<Cell>& cells,
+                               const std::vector<std::vector<Cell>>& references,
+                               double radius) {
+
+    if (references.empty()) {
+        throw std::invalid_argument("Для классификации нужен хотя бы один эталон.");
+    }
+
+    std::vector<std::array<double, 8>> referencePoints(references.size());
+
+    for (std::size_t referenceIndex = 0; referenceIndex < references.size(); ++referenceIndex) {
+        referencePoints[referenceIndex] = meanCellPoint(references[referenceIndex]);
+        
+        std::cout << "Группа " << referenceIndex + 1 << ", точка эталона:";
+        for (double value : referencePoints[referenceIndex]) {
+            std::cout << ' ' << value;
+        }
+        std::cout << '\n';
+    }
+
+    const double squaredRadius = radius * radius;
+    const int leftGroup = static_cast<int>(referencePoints.size()) + 1; // условная левая группа
+
+    std::vector<int> groups(cells.size(), leftGroup);
+    for (std::size_t i = 0; i < cells.size(); ++i) {
+        const std::array<double, 8> point = makeCellPoint(cells[i]);
+        for (std::size_t referenceIndex = 0; referenceIndex < referencePoints.size(); ++referenceIndex) {
+            if (squaredDistance(point, referencePoints[referenceIndex]) <= squaredRadius) {
+                
+                if (groups[i] != leftGroup) {
+                    groups[i] = leftGroup;
+                    break;
+                }
+
+                groups[i] = static_cast<int>(referenceIndex + 1);
+            }
+        }
+    }
     return groups;
 }

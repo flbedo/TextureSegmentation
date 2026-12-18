@@ -15,3 +15,10 @@ std::vector<Cell> splitIntoCells(int width, int height, int cellSize);
 // Группирует рассчитанные ячейки по расстоянию между признаками в шкале 0–255.
 // Возвращает номер группы каждой ячейки в исходном порядке. Номера начинаются с 1.
 std::vector<int> groupCells(const std::vector<Cell>& cells, double radius);
+
+// Каждый элемент references содержит рассчитанные ячейки одного эталона.
+// Номера эталонов начинаются с 1. При нескольких совпадениях или их отсутствии
+// ячейка получает номер references.size() + 1.
+std::vector<int> classifyCells(const std::vector<Cell>& cells,
+                               const std::vector<std::vector<Cell>>& references,
+                               double radius);

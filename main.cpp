@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <exception>
+#include <filesystem>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -12,13 +13,60 @@
 int main() {
     const std::string imagePath = "demo/wall.png";
     const std::string groupsImagePath = "demo/groups.png";
+    std::vector<std::filesystem::path> referencePaths;
+
     try {
         const Picture picture(imagePath);
+        for (const std::filesystem::directory_entry& file :
+            std::filesystem::directory_iterator("demo/references")) {
+            referencePaths.push_back(file.path());
+        }
+
+        std::vector<std::vector<Cell>> references(referencePaths.size());
+
+        char mode = '\0';
+        double radius;
+        double sharpness;
+        int cellSize;
         const int shorterSide = std::min(picture.width, picture.height);
-        // const int cellSize = std::max(4, static_cast<int>(shorterSide / 100.0 + 0.5));
-        // const double radius = 13.5 * std::sqrt(8.0);
-        const int cellSize = 6;
-        const double radius = 6;
+
+        std::cout << "Выберите режим работы (A - автоматический, M - механический, R - ручной): ";
+        std::cin >> mode;
+
+        if (mode == 'M') {
+            radius = 5;
+            sharpness = 50.0;
+        } else if (mode == 'R') {
+            std::cout << "Радиус кластеризации: ";
+            std::cin >> radius;
+
+            std::cout << "Четкость кластеризации: ";
+            std::cin >> sharpness;
+
+            const double recommendedSize = std::max(4.0, std::round(shorterSide / sharpness));
+            std::cout << "Размер ячейки (рекомендуем " << recommendedSize << "): ";
+            std::cin >> cellSize;
+        } else if (mode == 'A') {
+            radius = 80;
+            sharpness = 200.0;
+        } else {
+            std::cerr << "Выберите A, M или R.\n";
+            return 1;
+        }
+
+        if (mode != 'R') {
+            cellSize = std::max(4, static_cast<int>(shorterSide / sharpness + 0.5));
+        }
+
+        for (std::size_t i = 0; i < referencePaths.size(); ++i) {
+            const Picture referencePicture(referencePaths[i].string());
+            const std::vector<unsigned char> referenceGray = makeGrayscale(referencePicture);
+
+            references[i] = splitIntoCells(referencePicture.width, referencePicture.height, cellSize);
+            for (Cell& cell : references[i]) {
+                cell.calculate(referencePicture, referenceGray);
+            }
+        }
 
         const std::vector<unsigned char> grayscale = makeGrayscale(picture);
 
@@ -27,7 +75,13 @@ int main() {
             cell.calculate(picture, grayscale);
         }
 
-        const std::vector<int> groups = groupCells(cells, radius);
+        std::vector<int> groups;
+        if (mode == 'A') {
+            groups = classifyCells(cells, references, radius);
+        } else {
+            groups = groupCells(cells, radius);
+        }
+
         saveGroupImage(groupsImagePath, picture.width, picture.height, cells, groups);
 
         const int groupCount = *std::max_element(groups.begin(), groups.end());

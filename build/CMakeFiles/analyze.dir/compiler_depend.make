@@ -472,6 +472,7 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/c++/16/bits/char_traits.h \
   /usr/include/c++/16/bits/charconv.h \
   /usr/include/c++/16/bits/chrono.h \
+  /usr/include/c++/16/bits/codecvt.h \
   /usr/include/c++/16/bits/concept_check.h \
   /usr/include/c++/16/bits/cpp_type_traits.h \
   /usr/include/c++/16/bits/cxxabi_forced.h \
@@ -481,6 +482,10 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/c++/16/bits/exception.h \
   /usr/include/c++/16/bits/exception_defines.h \
   /usr/include/c++/16/bits/exception_ptr.h \
+  /usr/include/c++/16/bits/fs_dir.h \
+  /usr/include/c++/16/bits/fs_fwd.h \
+  /usr/include/c++/16/bits/fs_ops.h \
+  /usr/include/c++/16/bits/fs_path.h \
   /usr/include/c++/16/bits/functexcept.h \
   /usr/include/c++/16/bits/functional_hash.h \
   /usr/include/c++/16/bits/hash_bytes.h \
@@ -493,8 +498,11 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/c++/16/bits/iterator_concepts.h \
   /usr/include/c++/16/bits/locale_classes.h \
   /usr/include/c++/16/bits/locale_classes.tcc \
+  /usr/include/c++/16/bits/locale_conv.h \
   /usr/include/c++/16/bits/locale_facets.h \
   /usr/include/c++/16/bits/locale_facets.tcc \
+  /usr/include/c++/16/bits/locale_facets_nonio.h \
+  /usr/include/c++/16/bits/locale_facets_nonio.tcc \
   /usr/include/c++/16/bits/localefwd.h \
   /usr/include/c++/16/bits/max_size_type.h \
   /usr/include/c++/16/bits/memory_resource.h \
@@ -513,6 +521,7 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/c++/16/bits/postypes.h \
   /usr/include/c++/16/bits/predefined_ops.h \
   /usr/include/c++/16/bits/ptr_traits.h \
+  /usr/include/c++/16/bits/quoted_string.h \
   /usr/include/c++/16/bits/range_access.h \
   /usr/include/c++/16/bits/ranges_algo.h \
   /usr/include/c++/16/bits/ranges_algobase.h \
@@ -567,6 +576,7 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/c++/16/climits \
   /usr/include/c++/16/clocale \
   /usr/include/c++/16/cmath \
+  /usr/include/c++/16/codecvt \
   /usr/include/c++/16/compare \
   /usr/include/c++/16/complex \
   /usr/include/c++/16/concepts \
@@ -588,13 +598,16 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/c++/16/ext/numeric_traits.h \
   /usr/include/c++/16/ext/string_conversions.h \
   /usr/include/c++/16/ext/type_traits.h \
+  /usr/include/c++/16/filesystem \
   /usr/include/c++/16/functional \
   /usr/include/c++/16/initializer_list \
+  /usr/include/c++/16/iomanip \
   /usr/include/c++/16/ios \
   /usr/include/c++/16/iosfwd \
   /usr/include/c++/16/iostream \
   /usr/include/c++/16/istream \
   /usr/include/c++/16/limits \
+  /usr/include/c++/16/locale \
   /usr/include/c++/16/memory \
   /usr/include/c++/16/mutex \
   /usr/include/c++/16/new \
@@ -640,7 +653,9 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/error_constants.h \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr-default.h \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h \
+  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h \
   /usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h \
+  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/time_members.h \
   /usr/include/ctype.h \
   /usr/include/endian.h \
   /usr/include/errno.h \
@@ -648,6 +663,7 @@ CMakeFiles/analyze.dir/main.cpp.o: /home/flbedo/Projects/Proga/curs/main.cpp \
   /usr/include/features.h \
   /usr/include/gnu/stubs-64.h \
   /usr/include/gnu/stubs.h \
+  /usr/include/libintl.h \
   /usr/include/limits.h \
   /usr/include/linux/errno.h \
   /usr/include/linux/limits.h \
@@ -818,13 +834,9 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 
 /usr/lib/libtiff.so.6:
 
-/usr/lib/libsharpyuv.so.0:
-
 /usr/lib/libpng16.so.16:
 
 /usr/lib/libopenjph.so.0.33:
-
-/usr/lib/libopenjp2.so.7:
 
 /usr/lib/libopencv_imgproc.so.5.1.0:
 
@@ -851,8 +863,6 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 /usr/lib/libcblas.so.3:
 
 /usr/lib/libc_nonshared.a:
-
-/usr/lib/libbz2.so.1.0:
 
 /usr/lib/libbrotlienc.so.1:
 
@@ -885,6 +895,28 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 /usr/lib/libgcc_s.so.1:
 
 /usr/lib/Scrt1.o:
+
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/time_members.h:
+
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h:
+
+/usr/include/c++/16/filesystem:
+
+/usr/lib/libopenjp2.so.7:
+
+/usr/include/c++/16/codecvt:
+
+/usr/lib/libsharpyuv.so.0:
+
+/usr/include/c++/16/bits/quoted_string.h:
+
+/usr/include/c++/16/bits/locale_facets_nonio.h:
+
+/usr/lib/libbz2.so.1.0:
+
+/usr/include/c++/16/bits/locale_conv.h:
+
+/usr/include/c++/16/bits/fs_fwd.h:
 
 /home/flbedo/Projects/Proga/curs/render.hpp:
 
@@ -944,6 +976,8 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 
 /usr/include/opencv5/opencv2/core/bufferpool.hpp:
 
+/usr/include/c++/16/locale:
+
 /usr/include/opencv5/opencv2/core/base.hpp:
 
 /usr/include/math.h:
@@ -977,6 +1011,8 @@ CMakeFiles/analyze.dir/analysis.cpp.o:
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/os_defines.h:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h:
+
+/usr/include/c++/16/bits/locale_facets_nonio.tcc:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr-default.h:
 
@@ -1092,6 +1128,8 @@ CMakeFiles/analyze.dir/main.cpp.o:
 
 /usr/include/c++/16/bits/alloc_traits.h:
 
+/usr/include/c++/16/bits/fs_path.h:
+
 /usr/include/c++/16/backward/binders.h:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h:
@@ -1149,6 +1187,8 @@ CMakeFiles/analyze.dir/main.cpp.o:
 /usr/include/bits/waitflags.h:
 
 /usr/include/bits/types/struct_itimerspec.h:
+
+/usr/include/c++/16/iomanip:
 
 /usr/include/bits/struct_rwlock.h:
 
@@ -1228,6 +1268,8 @@ CMakeFiles/analyze.dir/main.cpp.o:
 
 /usr/include/c++/16/bits/iterator_concepts.h:
 
+/usr/include/libintl.h:
+
 /usr/include/bits/endianness.h:
 
 /usr/lib/libz.so.1:
@@ -1241,6 +1283,8 @@ CMakeFiles/analyze.dir/main.cpp.o:
 /usr/include/c++/16/bits/requires_hosted.h:
 
 /usr/include/assert.h:
+
+/usr/include/c++/16/bits/codecvt.h:
 
 /usr/include/opencv5/opencv2/core/hal/interface.h:
 
@@ -1472,6 +1516,8 @@ CMakeFiles/analyze.dir/main.cpp.o:
 
 /usr/include/c++/16/bits/ostream_print.h:
 
+/usr/include/c++/16/bits/fs_ops.h:
+
 /usr/include/c++/16/ostream:
 
 /usr/include/bits/types/struct_timeval.h:
@@ -1573,6 +1619,8 @@ CMakeFiles/analyze.dir/main.cpp.o:
 /usr/lib32/libGLX.so.0:
 
 /usr/include/c++/16/bits/streambuf.tcc:
+
+/usr/include/c++/16/bits/fs_dir.h:
 
 /usr/include/bits/types/__sigset_t.h:
 
