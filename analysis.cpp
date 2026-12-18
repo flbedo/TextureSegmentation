@@ -44,24 +44,24 @@ std::vector<Cell> splitIntoCells(int width, int height, int cellSize) {
 static std::array<double, 8> makeCellPoint(const Cell& cell) {
     const MeanColor color = cell.meanColor();
     std::array<double, 8> point = {
-        color.red, color.green, color.blue, cell.brightness(), -1, -1, -1, -1
+        color.red, color.green, color.blue, -1, -1, -1, -1, -1
     };
-    
-    // подогнал в диапазон 0-255, прост для красоты, ибо я художник, я так вижу
-    if (cell.hasTextureValues()) {
-        point[4] = cell.contrast() / 255;
-        point[5] = cell.homogeneity() * 255;
-        point[6] = cell.energy() * 255;
-    }
-    if (cell.hasCorrelation()) {
-        point[7] = (cell.correlation() + 1) * 127.5;
-    }
 
-    for (double& value : point) {
-        if (value != -1) {
-            value = std::clamp(value, 0.0, 255.0);
-        }
-    }
+    // point[3] = cell.brightness();
+    // // подогнал в диапазон 0-255, прост для красоты, ибо я художник, я так вижу
+    // if (cell.hasTextureValues()) {
+    //     point[4] = cell.contrast() / 255;
+    //     point[5] = cell.homogeneity() * 255;
+    //     point[6] = cell.energy() * 255;
+    // }
+    // if (cell.hasCorrelation()) {
+    //     point[7] = (cell.correlation() + 1) * 127.5;
+    // }
+    // for (double& value : point) {
+    //     if (value != -1) {
+    //         value = std::clamp(value, 0.0, 255.0);
+    //     }
+    // }
 
     return point;
 }

@@ -9,14 +9,15 @@
 #include <string>
 #include <vector>
 
-// Путь к фото задаётся относительно каталога запуска. Сторона ячейки указана в пикселях.
 int main() {
-    const std::string imagePath = "demo/wall.png";
+    std::string imageName;
+    std::cout << "Имя файла в папке demo: ";
+    std::cin >> imageName;
     const std::string groupsImagePath = "demo/groups.png";
     std::vector<std::filesystem::path> referencePaths;
 
     try {
-        const Picture picture(imagePath);
+        const Picture picture("demo/" + imageName + ".png");
         for (const std::filesystem::directory_entry& file :
             std::filesystem::directory_iterator("demo/references")) {
             referencePaths.push_back(file.path());
@@ -30,7 +31,7 @@ int main() {
         int cellSize;
         const int shorterSide = std::min(picture.width, picture.height);
 
-        std::cout << "Выберите режим работы (A - автоматический, M - механический, R - ручной): ";
+        std::cout << "Выберите режим работы (A - автоматический, M - механический, R - ручной, G - гибрид): ";
         std::cin >> mode;
 
         if (mode == 'M') {
@@ -49,6 +50,17 @@ int main() {
         } else if (mode == 'A') {
             radius = 80;
             sharpness = 200.0;
+        
+        } else if (mode == 'G') {
+            std::cout << "Радиус кластеризации: ";
+            std::cin >> radius;
+
+            std::cout << "Четкость кластеризации: ";
+            std::cin >> sharpness;
+
+            const double recommendedSize = std::max(4.0, std::round(shorterSide / sharpness));
+            std::cout << "Размер ячейки (рекомендуем " << recommendedSize << "): ";
+            std::cin >> cellSize;
         } else {
             std::cerr << "Выберите A, M или R.\n";
             return 1;
@@ -76,9 +88,9 @@ int main() {
         }
 
         std::vector<int> groups;
-        if (mode == 'A') {
+        if (mode == 'A' || mode == 'G') {
             groups = classifyCells(cells, references, radius);
-        } else {
+        } else if (mode == 'M' || mode == 'R'){
             groups = groupCells(cells, radius);
         }
 
